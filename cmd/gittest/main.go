@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/go-git/go-git/v6" // with go modules enabled (GO111MODULE=on or outside GOPATH)
 	"github.com/davecgh/go-spew/spew"
+	"github.com/go-git/go-git/v6" // with go modules enabled (GO111MODULE=on or outside GOPATH)
 )
 
 func main() {
@@ -16,9 +16,7 @@ func main() {
 func Run() error {
 
 	fmt.Println("hi")
-	repo, err := git.PlainOpenWithOptions(".", &git.PlainOpenOptions{
-		EnableDotGitCommonDir: true,
-	})
+	repo, err := git.PlainOpenWithOptions(".", &git.PlainOpenOptions{})
 	if err != nil {
 		return fmt.Errorf("could not open: %w", err)
 	}
