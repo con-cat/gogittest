@@ -13,23 +13,36 @@ func main() {
 	}
 }
 
-
-
 func Run() error {
 
 	fmt.Println("hi")
-	r, err := git.PlainOpen(".")
+	repo, err := git.PlainOpenWithOptions(".", &git.PlainOpenOptions{
+		EnableDotGitCommonDir: true,
+	})
 	if err != nil {
 		return fmt.Errorf("could not open: %w", err)
 	}
 
-	ref, err := r.Head()
+	ref, err := repo.Head()
 	if err != nil {
 		return fmt.Errorf("could not head: %w", err)
 	}
 
 	spew.Dump(ref)
 
+	worktree, err := repo.Worktree()
+	if err != nil {
+		return fmt.Errorf("could not worktree: %w", err)
+	}
+
+	spew.Dump(worktree)
+
+	//	status, err := worktree.StatusWithOptions(git.StatusOptions{Strategy: git.Empty})
+	status, err := worktree.Status()
+	if err != nil {
+		return fmt.Errorf("could not status: %w", err)
+	}
+	spew.Dump(status)
 
 	return nil
 }
