@@ -4,7 +4,7 @@ go 1.25.0
 
 require (
 	github.com/davecgh/go-spew v1.1.1
-	github.com/go-git/go-git/v6 v6.0.0-20260328145551-a93bccd59f82
+	github.com/go-git/go-git/v6 v6.0.0-20260331140939-8126d61b3452
 )
 
 require (
