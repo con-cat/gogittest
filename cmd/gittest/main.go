@@ -5,6 +5,7 @@ import (
 
 	"github.com/davecgh/go-spew/spew"
 	"github.com/go-git/go-git/v6" // with go modules enabled (GO111MODULE=on or outside GOPATH)
+	"github.com/go-git/go-git/v6/utils/trace"
 )
 
 func main() {
@@ -34,6 +35,8 @@ func Run() error {
 	}
 
 	spew.Dump(worktree)
+
+	trace.SetTarget(trace.Internal)
 
 	//	status, err := worktree.StatusWithOptions(git.StatusOptions{Strategy: git.Empty})
 	status, err := worktree.Status()
